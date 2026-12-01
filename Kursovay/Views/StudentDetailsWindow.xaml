@@ -7,7 +7,59 @@
         mc:Ignorable="d"
        Title="Карточка ученика" Height="500" Width="600"
         WindowStartupLocation="CenterOwner" Background="#F5F5F5" FontFamily="Segoe UI">
-    <Grid 
-        
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#CCCCCC" BorderThickness="1" 
+                Padding="15" Margin="0,0,0,15" CornerRadius="4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="ФИО:" FontWeight="SemiBold" Foreground="#555" Margin="0,0,10,5"/>
+                <TextBlock x:Name="TxtFullName" Grid.Column="1" FontWeight="Bold" Foreground="#222" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Дата рождения:" FontWeight="SemiBold" Foreground="#555" Grid.Row="1" Margin="0,0,10,5"/>
+                <TextBlock x:Name="TxtDateOfBirth" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Телефон:" FontWeight="SemiBold" Foreground="#555" Grid.Row="2" Margin="0,0,10,5"/>
+                <TextBlock x:Name="TxtPhone" Grid.Row="2" Grid.Column="1" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Паспорт:" FontWeight="SemiBold" Foreground="#555" Grid.Row="3" Margin="0,0,10,5"/>
+                <TextBlock x:Name="TxtPassport" Grid.Row="3" Grid.Column="1" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Группа и статус:" FontWeight="SemiBold" Foreground="#555" Grid.Row="4" Margin="0,0,10,0"/>
+                <TextBlock x:Name="TxtGroupStatus" Grid.Row="4" Grid.Column="1"/>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="1" Text="История экзаменов" FontSize="16" FontWeight="Bold" 
+                   Foreground="#333" Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="GridStudentExams" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" 
+                  Background="White" BorderThickness="1" BorderBrush="#CCCCCC"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEEEEE"
+                  RowHeight="30">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy\}}" Width="100"/>
+                <DataGridTextColumn Header="Экзамен" Binding="{Binding Type}" Width="150"/>
+                <DataGridTextColumn Header="Результат" Binding="{Binding ResultDisplay}" Width="180"/>
+                <DataGridTextColumn Header="Преподаватель" Binding="{Binding InstructorName}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

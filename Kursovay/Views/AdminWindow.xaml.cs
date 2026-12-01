@@ -186,9 +186,58 @@ namespace Kursovay.Views
             this.Close();
         }
 
+        /// <summary>
+        /// открывает карточку студента
+        /// </summary>
         private void GridStudents_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            
+            if (GridStudents.SelectedItem is Student selectedStudent)
+            {
+                using var context = new DrivingSchoolDbContext();
+                var studentWithExams = context.Students
+                    .Include(s => s.Group)
+                    .Include(s => s.Exams)
+                    .ThenInclude(ex => ex.Instructor)
+                    .FirstOrDefault(s => s.Id == selectedStudent.Id);
+
+                if (studentWithExams != null)
+                {
+                    StudentDetailsWindow detailsWindow = new StudentDetailsWindow(studentWithExams);
+                    detailsWindow.Owner = this; 
+                    detailsWindow.ShowDialog(); 
+                }
+            }
+        }
+
+        /// <summary>
+        /// открывает диалоговое окно для редактирования ФИО ученика
+        /// </summary>
+        private void BtnEditStudent_Click(object sender, RoutedEventArgs e)
+        {
+            if (GridStudents.SelectedItem is not Student selectedStudent)
+            {
+                MessageBox.Show("Выберите ученика в таблице!");
+                return;
+            }
+
+            var editWindow = new EditStudentWindow(selectedStudent.FullName);
+            editWindow.Owner = this; 
+
+            if (editWindow.ShowDialog() == true)
+            {
+                try
+                {
+                    selectedStudent.FullName = editWindow.NewFullName;
+                    _context.SaveChanges(); 
+
+                    MessageBox.Show("ФИО успешно обновлено!");
+                    LoadData(); 
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при сохранении: {ex.Message}");
+                }
+            }
         }
     }
 }

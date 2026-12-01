@@ -76,8 +76,8 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy\}}" Width="120"/>
                         <DataGridTextColumn Header="Тип экзамена" Binding="{Binding Type}" Width="150"/>
-                        <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}" Width="100"/>
-                        <DataGridTextColumn Header="Преподаватель" Binding="{Binding Instructor.FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Результат" Binding="{Binding ResultDisplay}" Width="180"/>
+                        <DataGridTextColumn Header="Преподаватель" Binding="{Binding InstructorName}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

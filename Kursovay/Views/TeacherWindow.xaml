@@ -34,23 +34,49 @@
             </DataGrid>
         </GroupBox>
 
-        <GroupBox Grid.Row="2" Header="Выставить оценку за экзамен" FontWeight="Bold" Padding="15">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="Студент:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Normal"/>
-                <ComboBox x:Name="CmbStudent" DisplayMemberPath="FullName" Width="220" Margin="0,0,20,0" Padding="5"/>
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Выставить оценку за экзамен" FontSize="16" FontWeight="Bold" 
+                   Foreground="#555555" Margin="0,0,0,15"/>
 
-                <TextBlock Text="Тип:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Normal"/>
-                <ComboBox x:Name="CmbExamType" Width="120" Margin="0,0,20,0" SelectedIndex="0" Padding="5">
-                    <ComboBoxItem Content="Теория"/>
-                    <ComboBoxItem Content="Практика"/>
-                </ComboBox>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Оценка:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Normal"/>
-                <TextBox x:Name="TxtGrade" Width="50" Margin="0,0,20,0" Padding="5" FontSize="14"/>
+                    <TextBlock Text="Студент:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold" Foreground="#333"/>
+                    <ComboBox x:Name="CmbStudent" DisplayMemberPath="FullName" Grid.Column="1" Margin="0,0,20,0" Height="35"/>
 
-                <Button Content="Сохранить" Click="BtnAddGrade_Click" Background="#c5e2c1" 
-                        Padding="15,5" FontWeight="Bold" Cursor="Hand"/>
+                    <TextBlock Text="Тип:" VerticalAlignment="Center" Grid.Column="2" Margin="0,0,10,0" FontWeight="SemiBold" Foreground="#333"/>
+
+                    <!-- Добавили SelectionChanged -->
+                    <ComboBox x:Name="CmbExamType" Grid.Column="3" Width="120" Margin="0,0,20,0" SelectedIndex="0" Height="35"
+                      SelectionChanged="CmbExamType_SelectionChanged">
+                        <ComboBoxItem Content="Теория"/>
+                        <ComboBoxItem Content="Практика"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Результат:" VerticalAlignment="Center" Grid.Column="4" Margin="0,0,10,0" FontWeight="SemiBold" Foreground="#333"/>
+
+                    <!-- Поле для ввода теории -->
+                    <TextBox x:Name="TxtGrade" Grid.Column="5" Width="80" Margin="0,0,20,0" Height="35" FontSize="14" HorizontalContentAlignment="Center"/>
+
+                    <!-- Выпадающий список для практики (по умолчанию скрыт) -->
+                    <ComboBox x:Name="CmbPracticeResult" Grid.Column="5" Width="100" Margin="0,0,20,0" Height="35" Visibility="Collapsed">
+                        <ComboBoxItem Content="Сдал"/>
+                        <ComboBoxItem Content="Не сдал"/>
+                    </ComboBox>
+
+                    <Button Content="Сохранить" Grid.Column="6" Click="BtnAddGrade_Click" 
+                    Background="#c5e2c1" Width="120"/>
+                </Grid>
             </StackPanel>
-        </GroupBox>
+        </Border>
     </Grid>
 </Window>

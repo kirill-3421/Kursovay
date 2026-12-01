@@ -61,7 +61,18 @@ namespace Kursovay.Views
                 TxtInstructorInfo.Text = "Преподаватель пока не назначен";
             }
 
-            GridExams.ItemsSource = student.Exams.OrderByDescending(e => e.Date).ToList();
+            GridExams.ItemsSource = student.Exams
+            .OrderByDescending(e => e.Date)
+            .Select(e => new
+            {
+                Date = e.Date,
+                Type = e.Type,
+                ResultDisplay = e.Type == "Теория"
+                    ? $"{e.Grade} из 20 ({(e.Grade >= 19 ? "Сдан" : "Не сдан")})"
+                    : (e.Grade == 1 ? "Сдан" : "Не сдан"),
+                InstructorName = e.Instructor?.FullName ?? "Не указан"
+            })
+            .ToList();
         }
 
         /// <summary>
