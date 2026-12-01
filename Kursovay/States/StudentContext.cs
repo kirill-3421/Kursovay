@@ -9,7 +9,7 @@ namespace Kursovay.States
     /// <summary>
     /// создает объект состояния ученика, в зависимости от статуса ученика в БД создает подходящий класс состояния
     /// </summary>
-    internal class StudentContext
+    public class StudentContext
     {
         public IStudentState State { get; private set; }
 

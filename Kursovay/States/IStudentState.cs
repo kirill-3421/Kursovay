@@ -9,7 +9,7 @@ namespace Kursovay.States
     /// <summary>
     /// интерфейс, описывающий состояние ученика
     /// </summary>
-    internal interface IStudentState
+    public interface IStudentState
     {
         string StatusName { get; }
         bool CanTransitionTo(IStudentState newState);

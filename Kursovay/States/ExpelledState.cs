@@ -9,7 +9,7 @@ namespace Kursovay.States
     /// <summary>
     /// конкретное состояние: ученик отчислен
     /// </summary>
-    internal class ExpelledState : IStudentState
+    public class ExpelledState : IStudentState
     {
         public string StatusName => "Отчислен";
 

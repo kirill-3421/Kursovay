@@ -9,7 +9,7 @@ namespace Kursovay.States
     /// <summary>
     /// конкретное состояние: ученик обучается
     /// </summary>
-    internal class EnrolledState : IStudentState
+    public class EnrolledState : IStudentState
     {
         public string StatusName => "Обучается";
 
